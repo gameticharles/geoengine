@@ -19,6 +19,20 @@ double moonPhase(dynamic date) {
   return pairLongitude(Body.Moon, Body.Sun, date);
 }
 
+/// Returns the descriptive lunar phase name derived from the Moon-Sun
+/// ecliptic longitude elongation [0, 360) returned by [moonPhase].
+String moonPhaseName(dynamic date) {
+  final deg = moonPhase(date) % 360.0;
+  if (deg < 22.5 || deg >= 337.5) return 'New Moon';
+  if (deg < 67.5) return 'Waxing Crescent';
+  if (deg < 112.5) return 'First Quarter';
+  if (deg < 157.5) return 'Waxing Gibbous';
+  if (deg < 202.5) return 'Full Moon';
+  if (deg < 247.5) return 'Waning Gibbous';
+  if (deg < 292.5) return 'Last Quarter';
+  return 'Waning Crescent';
+}
+
 /// Searches for the date and time that the Moon reaches a specified phase.
 ///
 /// Lunar phases are defined in terms of geocentric ecliptic longitudes

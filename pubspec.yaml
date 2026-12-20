@@ -1,6 +1,6 @@
 name: geoengine
 description: GeoEngine is a Dart library for geospatial analysis and geometry. It has precise distance calculations, coordinates conversions, geodetic processing, astronomy and GIS support.
-version: 1.1.2
+version: 1.1.3
 repository: https://github.com/gameticharles/geoengine
 
 documentation: "https://github.com/gameticharles/geoengine/blob/main/doc/README.md"
@@ -10,7 +10,7 @@ environment:
 
 # Add regular dependencies here.
 dependencies:
-  advance_math: ^5.8.2
+  advance_math: ^5.9.0
   dartframe: ^0.9.1
   mgrs_dart: ^3.0.0
   xml2json: ^6.2.9

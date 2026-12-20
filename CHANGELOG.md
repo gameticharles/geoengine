@@ -1,5 +1,12 @@
 # CHANGE LOGS
 
+## 1.1.3
+
+- **[BUG_FIX]** Fixed `LeastSquaresAdjustment.chiSquared` and `ErrorEllipse` (`computeEllipseParameters`, `_computeDelta`) throwing `Complex` vs `num` type errors.
+- **[IMPROVEMENT]** Allowed `LeastSquaresAdjustment` to accept any diagonal `Matrix` for `W` in addition to `DiagonalMatrix`.
+- **[FEATURE]** Added `moonPhaseName(date)` deriving lunar phase names accurately from Sun–Moon ecliptic longitude elongation (`moonPhase`).
+- **[BUG_FIX]** Fixed `Moon.geoMoonState` velocity finite-difference timestamps (`-dt` / `+dt`) and `Moon.nextMoonNode` null-safety when called without arguments.
+
 ## 1.1.2
 
 - **[BUG_FIX]** Fixed `Bearing.finalBearing` calculation to reverse the initial bearing by 180 degrees.

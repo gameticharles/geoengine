@@ -87,6 +87,12 @@ class ErrorEllipse {
     }
   }
 
+  static double _realDouble(dynamic v) {
+    if (v is Complex) return v.real.toDouble();
+    if (v is num) return v.toDouble();
+    return double.tryParse(v.toString()) ?? 0.0;
+  }
+
   /// Computes the parameters of the error ellipse including semi-major and semi-minor axes,
   /// orientation, area, eccentricity, and aspect ratio.
   void computeEllipseParameters() {
@@ -94,30 +100,29 @@ class ErrorEllipse {
     double lambda1 = 0.5 * (sigmaX2 + sigmaY2 + delta);
     double lambda2 = 0.5 * (sigmaX2 + sigmaY2 - delta);
 
-    _a = sigmaO * (sqrt(lambda1) as Complex).toDouble();
-    _b = sigmaO * (sqrt(lambda2) as Complex).toDouble();
+    _a = sigmaO * _realDouble(sqrt(lambda1 < 0 ? 0.0 : lambda1));
+    _b = sigmaO * _realDouble(sqrt(lambda2 < 0 ? 0.0 : lambda2));
 
     _theta = 0.5 *
-        (atan2(2 * sigmaXY, sigmaX2 - sigmaY2) as Complex).toDouble() *
+        _realDouble(atan2(2 * sigmaXY, sigmaX2 - sigmaY2)) *
         (180 / pi);
     _bearing = (90 - _theta) % 360;
 
-    _sx = sigmaO * (sqrt(sigmaX2) as Complex).toDouble();
-    _sy = sigmaO * (sqrt(sigmaY2) as Complex).toDouble();
+    _sx = sigmaO * _realDouble(sqrt(sigmaX2));
+    _sy = sigmaO * _realDouble(sqrt(sigmaY2));
 
     _area = pi * _a * _b;
 
-    _eccentricity =
-        (sqrt(Complex(1) - (pow(_b, 2) / pow(_a, 2))) as Complex).toDouble();
+    final ratioSq = _a > 0 ? (_b * _b) / (_a * _a) : 0.0;
+    _eccentricity = _realDouble(sqrt(ratioSq >= 1.0 ? 0.0 : (1.0 - ratioSq)));
 
-    _aspectRatio = _a / _b;
+    _aspectRatio = _b > 0 ? _a / _b : 1.0;
   }
 
   /// Computes delta (a helper method for eigenvalue calculations).
   double _computeDelta() {
-    return (sqrt(pow((sigmaX2 - sigmaY2), 2) + Complex(4) * pow(sigmaXY, 2))
-            as Complex)
-        .toDouble();
+    final diff = sigmaX2 - sigmaY2;
+    return _realDouble(sqrt(diff * diff + 4.0 * sigmaXY * sigmaXY));
   }
 
   /// Updates ellipse parameters dynamically by changing input variances or covariance.

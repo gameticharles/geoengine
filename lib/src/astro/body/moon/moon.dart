@@ -597,8 +597,8 @@ class Moon {
     final time = AstroTime(date);
     final dt = 1.0e-5; // 0.864 seconds
 
-    final t1 = date; // Replace with actual date calculation: time.AddDays(-dt);
-    final t2 = date; // Replace with actual date calculation: time.AddDays(+dt);
+    final t1 = time.addDays(-dt);
+    final t2 = time.addDays(dt);
     final r1 = Moon(t1).geoMoon();
     final r2 = Moon(t2).geoMoon();
 
@@ -722,10 +722,10 @@ class Moon {
   ///
   /// @returns {NodeEventInfo}
   NodeEventInfo nextMoonNode([NodeEventInfo? prevNode]) {
-    AstroTime time =
-        (prevNode ?? searchMoonNode()).time.addDays(MoonNodeStepDays);
+    final prev = prevNode ?? searchMoonNode();
+    AstroTime time = prev.time.addDays(MoonNodeStepDays);
     NodeEventInfo node = searchMoonNode(time);
-    switch (prevNode!.kind) {
+    switch (prev.kind) {
       case NodeEventKind.ascending:
         if (node.kind != NodeEventKind.descending) {
           throw 'Internal error: previous node was ascending, but this node was: ${node.kind}';
@@ -737,7 +737,7 @@ class Moon {
         }
         break;
       default:
-        throw 'Previous node has an invalid node kind: ${prevNode.kind}';
+        throw 'Previous node has an invalid node kind: ${prev.kind}';
     }
     return node;
   }

@@ -53,13 +53,13 @@ class LeastSquaresAdjustment {
   LeastSquaresAdjustment({
     required this.A,
     required this.B,
-    DiagonalMatrix? W,
+    Matrix? W,
     this.confidenceLevel = 99.9,
     this.method = EquationMethod.linear,
     LinearSystemMethod linear = LinearSystemMethod.leastSquares,
     DecompositionMethod decomposition = DecompositionMethod.cholesky,
     ScalingMethod scalingMethod = ScalingMethod.none,
-  })  : W = W ?? DiagonalMatrix(List.filled(A.rowCount, 1.0)),
+  })  : W = _asDiagonalMatrix(W, A.rowCount),
         _linear = linear,
         _decomposition = decomposition {
     // 1. Check for dimension mismatch between A and B
@@ -157,8 +157,22 @@ class LeastSquaresAdjustment {
   List<dynamic> get standardErrorsOfObservations =>
       cl.diagonal().map((e) => sqrt(e)).toList();
 
+  static double _scalarToDouble(dynamic raw) {
+    if (raw is Complex) return raw.real.toDouble();
+    if (raw is num) return raw.toDouble();
+    return double.tryParse(raw.toString()) ?? 0.0;
+  }
+
+  static DiagonalMatrix _asDiagonalMatrix(Matrix? w, int rows) {
+    if (w == null) return DiagonalMatrix(List.filled(rows, 1.0));
+    if (w is DiagonalMatrix) return w;
+    final n = w.rowCount < w.columnCount ? w.rowCount : w.columnCount;
+    return DiagonalMatrix(
+        List<double>.generate(n, (i) => _scalarToDouble(w[i][i])));
+  }
+
   /// Chi-squared (χ²) value for the least squares adjustment.
-  double get chiSquared => (v.transpose() * W * v)[0][0];
+  double get chiSquared => _scalarToDouble((v.transpose() * W * v)[0][0]);
 
   /// Performs a Chi-Square goodness-of-fit test.
   ///
@@ -201,9 +215,9 @@ class LeastSquaresAdjustment {
     var cov = nInv.subMatrix(rowRange: '0:1', colRange: '0:1');
 
     return ErrorEllipse(
-        sigmaX2: (cov[0][0] as Complex).toDouble(),
-        sigmaY2: (cov[1][1] as Complex).toDouble(),
-        sigmaXY: (cov[0][1] as Complex).toDouble());
+        sigmaX2: _scalarToDouble(cov[0][0]),
+        sigmaY2: _scalarToDouble(cov[1][1]),
+        sigmaXY: _scalarToDouble(cov[0][1]));
   }
 
   /// Rejection criterion for outlier detection, using the specified confidence level.
