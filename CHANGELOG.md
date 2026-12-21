@@ -1,6 +1,6 @@
 # CHANGE LOGS
 
-## 1.1.3
+## 1.1.4
 
 - **[BUG_FIX]** Fixed `LeastSquaresAdjustment.chiSquared` and `ErrorEllipse` (`computeEllipseParameters`, `_computeDelta`) throwing `Complex` vs `num` type errors.
 - **[IMPROVEMENT]** Allowed `LeastSquaresAdjustment` to accept any diagonal `Matrix` for `W` in addition to `DiagonalMatrix`.
