@@ -44,7 +44,7 @@ class PrimeMeridian extends Info {
   /// Lisbon prime meridian.
   static PrimeMeridian get lisbon {
     return PrimeMeridian(
-      -9.0754862,
+      -9.13190611,
       AngularUnit.degrees,
       'Lisbon',
       'EPSG',
@@ -62,7 +62,7 @@ class PrimeMeridian extends Info {
   /// Preferred by EPSG to earlier value of 2 deg 20 min 13.95 sec (2.596898 grads) used by RGS London.
   static PrimeMeridian get paris {
     return PrimeMeridian(
-      2.5969213,
+      2.33722917,
       AngularUnit.degrees,
       'Paris',
       'EPSG',
@@ -76,7 +76,7 @@ class PrimeMeridian extends Info {
   /// Bogota prime meridian.
   static PrimeMeridian get bogota {
     return PrimeMeridian(
-      -74.04513,
+      -74.08091667,
       AngularUnit.degrees,
       'Bogota',
       'EPSG',
@@ -90,7 +90,7 @@ class PrimeMeridian extends Info {
   /// Madrid prime meridian.
   static PrimeMeridian get madrid {
     return PrimeMeridian(
-      -3.411658,
+      -3.68793889,
       AngularUnit.degrees,
       'Madrid',
       'EPSG',
@@ -104,7 +104,7 @@ class PrimeMeridian extends Info {
   /// Rome prime meridian.
   static PrimeMeridian get rome {
     return PrimeMeridian(
-      12.27084,
+      12.45233333,
       AngularUnit.degrees,
       'Rome',
       'EPSG',
@@ -120,7 +120,7 @@ class PrimeMeridian extends Info {
   /// 1895 value. Newer value of 7 deg 26 min 22.335 sec E determined in 1938.
   static PrimeMeridian get bern {
     return PrimeMeridian(
-      7.26225,
+      7.43958333,
       AngularUnit.degrees,
       'Bern',
       'EPSG',
@@ -134,7 +134,7 @@ class PrimeMeridian extends Info {
   /// Jakarta prime meridian.
   static PrimeMeridian get jakarta {
     return PrimeMeridian(
-      106.482779,
+      106.80771944,
       AngularUnit.degrees,
       'Jakarta',
       'EPSG',
@@ -164,7 +164,7 @@ class PrimeMeridian extends Info {
   /// Brussels prime meridian.
   static PrimeMeridian get brussels {
     return PrimeMeridian(
-      4.220471,
+      4.36797500,
       AngularUnit.degrees,
       'Brussels',
       'EPSG',
@@ -178,7 +178,7 @@ class PrimeMeridian extends Info {
   /// Stockholm prime meridian.
   static PrimeMeridian get stockholm {
     return PrimeMeridian(
-      18.03298,
+      18.05827778,
       AngularUnit.degrees,
       'Stockholm',
       'EPSG',
@@ -194,7 +194,7 @@ class PrimeMeridian extends Info {
   /// Used in Greece for older mapping based on Hatt projection.
   static PrimeMeridian get athens {
     return PrimeMeridian(
-      23.4258815,
+      23.71633750,
       AngularUnit.degrees,
       'Athens',
       'EPSG',
@@ -210,7 +210,7 @@ class PrimeMeridian extends Info {
   /// Formerly known as Kristiania or Christiania.
   static PrimeMeridian get oslo {
     return PrimeMeridian(
-      10.43225,
+      10.72291667,
       AngularUnit.degrees,
       'Oslo',
       'EPSG',
